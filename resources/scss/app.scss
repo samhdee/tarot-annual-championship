@@ -147,9 +147,17 @@ body {
                 }
 
                 &.active {
-                    a.page-link {
+                    .page-link {
                         background: $t-green;
+                        border-color: $t-green;
                         color: white;
+                    }
+                }
+
+                &.disabled {
+                    .page-link {
+                        background: #8f8e8e;
+                        border-color: #8f8e8e;
                     }
                 }
             }

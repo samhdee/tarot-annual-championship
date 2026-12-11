@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection as SupportCollection;
 use Throwable;
@@ -47,6 +48,7 @@ class Hand extends Model
     protected $table = 'hands';
 
     public const int NB_PER_PAGE = 30;
+    protected string $paginationTheme = 'bootstrap';
     public const string BGA_LINK = 'https://boardgamearena.com/table?table=';
 
     protected $fillable = [
@@ -80,7 +82,7 @@ class Hand extends Model
     /**
      * @throws Throwable
      */
-    public static function getHistory($sort = 'desc')
+    public static function getHistory($sort = 'desc'): LengthAwarePaginator
     {
         return self::query()
             ->select(['id', 'bga_hand_id', 'started_at', 'ended_at'])

@@ -6,10 +6,10 @@
 @endphp
 
 @if ($hands->hasPages())
-    <x-pagination links="{{ $hands->links() }}"/>
+    {{ $hands->links() }}
 @endif
 
-<section id="history-list-wrapper" class="mt-5">
+<section id="history-list-wrapper" class="mt-2">
     <table class="table table-bordered align-middle border-0">
         <thead>
             <tr>
@@ -116,8 +116,8 @@
     </table>
 </section>
 
-@if ($hands->hasPages())
-    <div class="mt-5">
-        <x-pagination links="{{ $hands->links() }}"/>
-    </div>
-@endif
+{{--@if ($hands->hasPages())--}}
+{{--    <div class="mt-5">--}}
+{{--        <x-pagination links="{{ $hands->links() }}"/>--}}
+{{--    </div>--}}
+{{--@endif--}}
